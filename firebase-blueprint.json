@@ -1,0 +1,216 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile, onboarding preferences, language, theme, and gamification stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "language": { "type": "string", "enum": ["en", "uz", "ru"] },
+        "themeMode": { "type": "string", "enum": ["system", "light", "dark"] },
+        "timezone": { "type": "string" },
+        "priorities": { "type": "array" },
+        "shortTermGoal": { "type": "string" },
+        "longTermGoal": { "type": "string" },
+        "dailyMinutes": { "type": "integer" },
+        "planningStyle": { "type": "string" },
+        "onboardingDone": { "type": "boolean" },
+        "xp": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "notificationsEnabled": { "type": "boolean" },
+        "habitRemindersEnabled": { "type": "boolean" },
+        "deadlineAlertsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "fullName", "language", "themeMode", "createdAt", "updatedAt"]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "User goal with SMART criteria, milestones, progress tracking, status, and priority.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "status": { "type": "string", "enum": ["NOT_STARTED", "IN_PROGRESS", "COMPLETED", "PAUSED", "OVERDUE", "ARCHIVED"] },
+        "startDate": { "type": "string" },
+        "deadline": { "type": "string" },
+        "targetValue": { "type": "number" },
+        "currentValue": { "type": "number" },
+        "unit": { "type": "string" },
+        "notes": { "type": "string" },
+        "smartSpecific": { "type": "string" },
+        "smartMeasurable": { "type": "string" },
+        "smartAchievable": { "type": "string" },
+        "smartRelevant": { "type": "string" },
+        "smartTimeBound": { "type": "string" },
+        "smartScore": { "type": "integer" },
+        "milestones": { "type": "array" },
+        "completedMilestones": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "GoalCategory": {
+      "title": "GoalCategory",
+      "description": "Custom user-defined goal category.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "colorHex": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "colorHex", "createdAt", "updatedAt"]
+    },
+    "PlannerTask": {
+      "title": "PlannerTask",
+      "description": "Daily planner task linked optionally to a goal.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "done": { "type": "boolean" },
+        "recurring": { "type": "string", "enum": ["NONE", "DAILY", "WEEKLY"] },
+        "goalId": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "date", "priority", "done", "createdAt", "updatedAt"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Recurring habit with daily check-in dates and streaks.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "targetDaysPerWeek": { "type": "integer" },
+        "reminderTime": { "type": "string" },
+        "colorHex": { "type": "string" },
+        "completedDates": { "type": "array" },
+        "currentStreak": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "targetDaysPerWeek", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Daily reflection journal entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "mood": { "type": "string" },
+        "date": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "content", "date", "createdAt", "updatedAt"]
+    },
+    "VisionItem": {
+      "title": "VisionItem",
+      "description": "Vision board inspiration card.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "category": { "type": "string" },
+        "imageUri": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "createdAt", "updatedAt"]
+    },
+    "UnlockedAchievement": {
+      "title": "UnlockedAchievement",
+      "description": "Claimed achievement badge preventing duplicate claims.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "badgeKey": { "type": "string" },
+        "xpAwarded": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "badgeKey", "xpAwarded", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "read", "createdAt"]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "Conversation message with the AI Personal Goal Assistant.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "createdAt"]
+    },
+    "SharedGoal": {
+      "title": "SharedGoal",
+      "description": "Snapshot of a goal explicitly shared by its owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "deadline": { "type": "string" },
+        "progressPercent": { "type": "integer" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "progressPercent", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile", "description": "Owner-only user profile and settings" },
+    "/users/{userId}/goals/{goalId}": { "schema": "Goal", "description": "Owner-only goals" },
+    "/users/{userId}/categories/{catId}": { "schema": "GoalCategory", "description": "Owner-only custom categories" },
+    "/users/{userId}/tasks/{taskId}": { "schema": "PlannerTask", "description": "Owner-only daily planner tasks" },
+    "/users/{userId}/habits/{habitId}": { "schema": "Habit", "description": "Owner-only habits" },
+    "/users/{userId}/journal/{entryId}": { "schema": "JournalEntry", "description": "Owner-only journal entries" },
+    "/users/{userId}/vision/{itemId}": { "schema": "VisionItem", "description": "Owner-only vision board items" },
+    "/users/{userId}/achievements/{achId}": { "schema": "UnlockedAchievement", "description": "Owner-only unlocked achievements" },
+    "/users/{userId}/notifications/{notifId}": { "schema": "AppNotification", "description": "Owner-only notifications" },
+    "/users/{userId}/ai_messages/{msgId}": { "schema": "AiMessage", "description": "Owner-only AI assistant messages" },
+    "/shared_goals/{shareId}": { "schema": "SharedGoal", "description": "Explicitly shared goal snapshots" }
+  }
+}
